@@ -1,0 +1,180 @@
+.otp-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(225, 242, 95, 0.45), transparent 42%),
+    var(--background);
+}
+
+.otp {
+  box-sizing: border-box;
+  min-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+  padding: 36px 16px 56px;
+}
+
+.otp-card {
+  position: relative;
+  width: min(460px, 100%);
+  margin: 0;
+  padding: 32px 24px 24px;
+  background: var(--white);
+  border: 1px solid rgba(3, 3, 3, 0.08);
+  border-top: 6px solid var(--teal);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(3, 3, 3, 0.05), 0 16px 40px rgba(3, 3, 3, 0.12);
+}
+
+.otp-card h1 {
+  margin: 0;
+  color: var(--teal);
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.otp-lede,
+.otp-again,
+.otp-switch,
+.otp-error {
+  margin: 0;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.otp-lede {
+  margin: 8px auto 0;
+  max-width: 28ch;
+  color: rgba(3, 3, 3, 0.72);
+}
+
+.otp-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.otp-box {
+  box-sizing: border-box;
+  width: 48px;
+  height: 54px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--light);
+  color: var(--black);
+  font: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  caret-color: var(--teal);
+}
+
+.otp-box:hover {
+  border-color: rgba(1, 98, 115, 0.35);
+}
+
+.otp-box:focus {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+  border-color: var(--teal);
+  background: var(--white);
+}
+
+.otp-box[aria-invalid="true"] {
+  border-color: #c62828;
+  background: var(--white);
+}
+
+.otp-error {
+  margin-top: 10px;
+  color: #c62828;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.otp-card .otp-submit {
+  --bs-btn-bg: var(--teal);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-bg: #014e5c;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-bg: #013d48;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-color: var(--white);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-active-color: var(--white);
+  width: 100%;
+  margin-top: 22px;
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--teal);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(3, 3, 3, 0.08), 0 8px 18px rgba(1, 98, 115, 0.18);
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.otp-card .otp-submit:hover {
+  background: #014e5c;
+  color: var(--white);
+  box-shadow: 0 2px 4px rgba(3, 3, 3, 0.08), 0 12px 24px rgba(1, 98, 115, 0.24);
+  transform: translateY(-1px);
+}
+
+.otp-card .otp-submit:active {
+  background: #013d48;
+  transform: translateY(0);
+}
+
+.otp-card .otp-submit:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.otp-again,
+.otp-switch {
+  color: rgba(3, 3, 3, 0.72);
+}
+
+.otp-again {
+  margin-top: 16px;
+}
+
+.otp-switch {
+  margin-top: 10px;
+}
+
+.otp-again a,
+.otp-switch a {
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.otp-again a:hover,
+.otp-switch a:hover {
+  text-decoration: underline;
+}
+
+.otp-again a:focus-visible,
+.otp-switch a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (max-width: 420px) {
+  .otp-boxes {
+    gap: 6px;
+  }
+
+  .otp-box {
+    width: 42px;
+    height: 48px;
+    font-size: 20px;
+  }
+}

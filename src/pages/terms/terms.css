@@ -1,0 +1,92 @@
+.terms-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(225, 242, 95, 0.45), transparent 42%),
+    var(--background);
+}
+
+.terms {
+  box-sizing: border-box;
+  width: min(760px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 36px 0 56px;
+}
+
+.terms-card {
+  padding: 32px 28px 12px;
+  background: var(--white);
+  border: 1px solid rgba(3, 3, 3, 0.08);
+  border-top: 6px solid var(--teal);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(3, 3, 3, 0.05), 0 16px 40px rgba(3, 3, 3, 0.12);
+}
+
+.terms-card h1 {
+  margin: 0;
+  color: var(--teal);
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.terms-lede,
+.terms-updated {
+  margin: 0;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.terms-lede {
+  margin: 8px auto 0;
+  max-width: 36ch;
+  color: rgba(3, 3, 3, 0.72);
+}
+
+.terms-updated {
+  margin-top: 8px;
+  color: rgba(3, 3, 3, 0.55);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.terms-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(3, 3, 3, 0.08);
+}
+
+.terms-section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: var(--black);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.terms-section h2 span {
+  color: var(--teal);
+}
+
+.terms-section p {
+  margin: 0 0 10px;
+  color: rgba(3, 3, 3, 0.78);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+@media (max-width: 640px) {
+  .terms {
+    width: min(760px, calc(100% - 24px));
+    padding-top: 24px;
+  }
+
+  .terms-card {
+    padding: 24px 16px 8px;
+  }
+
+  .terms-card h1 {
+    font-size: 24px;
+  }
+}

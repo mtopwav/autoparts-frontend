@@ -1,26 +1,28 @@
 import { useState } from "react";
+import { toast } from "react-toastify";
 import Header from "./components/header";
+import Footer from "./components/footer";
 import "./home.css";
 
 const packages = [
   {
     id: "counter",
-    name: "Counter",
-    summary: "One seller account.",
+    name: "Biscuit",
+    priceTzs: 120000,
     features: [
       "Admin panel",
-      "One seller account",
+      "One saler account",
       "Refund records",
       "Expenses records",
     ],
   },
   {
-    id: "seller",
-    name: "Seller",
-    summary: "One seller panel, with loans.",
+    id: "saler",
+    name: "Chocolate",
+    priceTzs: 200000,
     features: [
       "Admin panel",
-      "One seller panel",
+      "One saler panel",
       "Loans records",
       "Refund records",
       "Expenses records",
@@ -28,11 +30,11 @@ const packages = [
   },
   {
     id: "shop",
-    name: "Shop",
-    summary: "Two sellers, with reports.",
+    name: "Ice Cream",
+    priceTzs: 320000,
     features: [
       "Admin panel",
-      "Two sellers panel",
+      "Two salers panel",
       "Loans records",
       "Download and print reports",
       "Refund records",
@@ -41,12 +43,12 @@ const packages = [
   },
   {
     id: "branch",
-    name: "Branch",
-    summary: "Two branches and two sellers.",
+    name: "Cup Cake",
+    priceTzs: 440000,
     features: [
       "Admin panel",
       "Two branches",
-      "Two sellers",
+      "Two salers",
       "Loans records",
       "Download and print reports",
       "Refund records",
@@ -55,12 +57,13 @@ const packages = [
   },
   {
     id: "sms",
-    name: "SMS",
-    summary: "Two branches, with SMS.",
+    name: "Marshmallow",
+    priceTzs: 650000,
+    mostTaken: true,
     features: [
       "Admin panel",
       "Two branches",
-      "Two sellers",
+      "Two salers",
       "Loans records",
       "Download and print reports",
       "Refund records",
@@ -70,12 +73,12 @@ const packages = [
   },
   {
     id: "dealer",
-    name: "Dealer",
-    summary: "Three branches and three sellers.",
+    name: "Milkshake",
+    priceTzs: 760000,
     features: [
       "Admin panel",
       "Three branches",
-      "Three sellers",
+      "Three salers",
       "Loans records",
       "Download and print reports",
       "Refund records",
@@ -85,12 +88,44 @@ const packages = [
   },
   {
     id: "unlimited",
-    name: "Unlimited",
-    summary: "No limit on branches or sellers.",
+    name: "Strawberry",
+    priceTzs: 950000,
     features: [
       "Admin panel",
       "Unlimited branches",
-      "Unlimited sellers",
+      "Unlimited salers",
+      "Loans records",
+      "Download and print reports",
+      "Refund records",
+      "Expenses records",
+      "SMS services",
+    ],
+  },
+  {
+    id: "garage",
+    name: "Popcorn",
+    priceTzs: 1200000,
+    features: [
+      "Admin panel",
+      "Unlimited branches",
+      "Unlimited salers",
+      "One garage",
+      "Loans records",
+      "Download and print reports",
+      "Refund records",
+      "Expenses records",
+      "SMS services",
+    ],
+  },
+  {
+    id: "garages",
+    name: "Sweet Bread",
+    priceTzs: 1500000,
+    features: [
+      "Admin panel",
+      "Unlimited branches",
+      "Unlimited salers",
+      "Unlimited garages",
       "Loans records",
       "Download and print reports",
       "Refund records",
@@ -107,7 +142,6 @@ function formatTZS(amount) {
 
 export default function Home() {
   const [chosenId, setChosenId] = useState("shop");
-  const chosen = packages.find((item) => item.id === chosenId);
 
   return (
     <div className="home" id="top">
@@ -121,11 +155,11 @@ export default function Home() {
             <span className="hero-photo headlight" />
           </div>
           <div className="hero-copy">
-            <h1>Sell the part while the customer waits.</h1>
+            <h1>Sale the part while the customer waits.</h1>
             <p className="lede">
               Open a sale, find the item, and take the payment from one screen.
-              A retail seller charges the walk-in price to the customer at the counter.
-              A wholesale seller charges the trade price and sells on to other shops.
+              A retail saler charges the walk-in price to the customer at the counter.
+              A wholesale saler charges the trade price and sales on to other shops.
               You see what sold today, and what is still in stock.
             </p>
             <div className="hero-actions">
@@ -135,7 +169,7 @@ export default function Home() {
         </section>
 
         <section className="product" id="product">
-          <h2>Why sellers use it</h2>
+          <h2>Why salers use it</h2>
           <ul className="points">
             <li>
               <h3>The part is easy to find</h3>
@@ -150,42 +184,56 @@ export default function Home() {
               <p>Cash, M-Pesa, Airtel Money, Mixx by Yas, or the bank, with the total in front of you.</p>
             </li>
           </ul>
-          <div className="privacy">
+          <div className="privacy" id="privacy">
             <h3>Privacy</h3>
             <ul>
               <li>Sales stay with your shop. Another shop cannot open them.</li>
-              <li>A seller sees their own counter. The owner sees the whole shop.</li>
+              <li>A saler sees their own counter. The owner sees the whole shop.</li>
               <li>A customer's payment sits on the receipt and is not passed on.</li>
             </ul>
           </div>
         </section>
 
         <section className="packages" id="packages">
-          <h2>A package for the way you sell</h2>
-          <p className="lede">From one seller account up to unlimited branches.</p>
+          <h2>A package for the way you sale</h2>
+          <p className="lede">From one saler account up to unlimited branches.</p>
           <div className="package-grid">
             {packages.map((item) => {
               const selected = item.id === chosenId;
               return (
-                <article key={item.id} className={`package${selected ? " selected" : ""}`}>
+                <article
+                  key={item.id}
+                  className={`package${item.mostTaken ? " most-taken" : ""}${selected ? " selected" : ""}`}
+                >
+                  {item.mostTaken && <p className="package-badge">Most choosen Package</p>}
                   <h3>{item.name}</h3>
-                  <p className="package-summary">{item.summary}</p>
                   {item.priceTzs != null && (
                     <p className="price">
                       <strong>{formatTZS(item.priceTzs)}</strong>
-                      <span> / month</span>
+                      <span> per Year</span>
                     </p>
                   )}
+                  <p className="package-free">
+                    <span className="package-free-mark">1</span>
+                    Month Free
+                  </p>
+                  <p className="package-services">Services this Package contain.</p>
                   <ul>
                     {item.features.map((feature) => (
-                      <li key={feature}>{feature}</li>
+                      <li key={feature}>
+                        <i className="bi bi-check2-circle" aria-hidden="true"></i>
+                        <span>{feature}</span>
+                      </li>
                     ))}
                   </ul>
                   <button
                     type="button"
                     className="btn btn-primary"
                     aria-pressed={selected}
-                    onClick={() => setChosenId(item.id)}
+                    onClick={() => {
+                      setChosenId(item.id);
+                      toast.info(`You should have an account to choose ${item.name}.`);
+                    }}
                   >
                     {selected ? "Selected" : `Choose ${item.name}`}
                   </button>
@@ -193,20 +241,10 @@ export default function Home() {
               );
             })}
           </div>
-          <p className="chosen" role="status">
-            {chosen.priceTzs != null
-              ? `${chosen.name}, ${formatTZS(chosen.priceTzs)} / month`
-              : chosen.name}
-          </p>
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="footer-inner">
-          <strong>Autospare</strong>
-          <p>Point of sale for spare parts sellers.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
