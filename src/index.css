@@ -7,9 +7,34 @@
 
   --text: var(--black);
   --primary: var(--teal);
+  --primary-dark: #014a57;
+  --primary-light: #027a8f;
   --accent: var(--lime);
   --background: var(--light);
   --surface: var(--white);
+  --error: #c62828;
+  --success: var(--teal);
+  --warning: var(--lime);
+  --text-muted: #4a6b73;
+
+  --bg-primary: var(--light);
+  --bg-secondary: var(--white);
+  --text-primary: var(--black);
+  --text-secondary: var(--teal);
+  --border-color: #c5e0e8;
+  --card-shadow: 0 2px 8px rgba(1, 98, 115, 0.1);
+
+  --sidebar-bg-start: var(--teal);
+  --sidebar-bg-end: var(--primary-dark);
+  --sidebar-text: var(--white);
+  --sidebar-text-secondary: rgba(255, 255, 255, 0.85);
+  --sidebar-border: rgba(255, 255, 255, 0.14);
+  --sidebar-hover-bg: rgba(225, 242, 95, 0.14);
+  --sidebar-active-bg: rgba(225, 242, 95, 0.2);
+  --sidebar-active-border: var(--lime);
+
+  --color-red: var(--error);
+  --color-gray: var(--light);
 }
 
 body {

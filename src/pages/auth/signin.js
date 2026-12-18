@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import Header from "../components/header";
 import "./signin.css";
@@ -44,6 +45,7 @@ function TanzaniaFlag() {
 }
 
 export default function Signin() {
+  const navigate = useNavigate();
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState({});
   const [codeOpen, setCodeOpen] = useState(false);
@@ -108,10 +110,15 @@ export default function Signin() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
+    localStorage.setItem(
+      "user",
+      JSON.stringify({
+        userType: "admin",
+        username: withCountryCode(form.phone, form.country),
+      })
+    );
     toast.success("Signed in.");
-    setForm(empty);
-    setShowPassword(false);
-    window.location.hash = "#packages";
+    navigate("/admin/dashboard");
   };
 
   return (
